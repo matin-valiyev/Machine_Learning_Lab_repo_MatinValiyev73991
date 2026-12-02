@@ -1,20 +1,28 @@
-MACHINE LEARNING INDIVIDUAL PROJECT PROPOSAL
+INDIVIDUAL PROJECT PROPOSAL — MACHINE LEARNING [CII5SE039CI]
+Student: Matin Valiyev (73991)
 
-Student Name: Matin Valiyev
-Student ID: 73991
+1. Project Title
+Steam Game Review Recommendation Predictor: Accuracy–Latency Trade-Offs of Text-Only vs. Multimodal (Text + Playtime) Models on CPU
 
-1. Problem: 
-Developing a fast, lightweight image classification model for real-time mobile retail inventory. Store employees need to scan and classify clothing items instantly using older mobile devices, requiring the AI to run locally without cloud processing.
+2. Problem Statement & Motivation
+Online game storefronts rely on user reviews to help players decide whether a game is worth buying. While review text carries strong sentiment signals, gamers frequently write sarcastic reviews ("10/10 literally unplayable") where numerical context—such as total hours played—provides crucial signal. This project investigates how well lightweight CPU-friendly models predict whether a review is Recommended or Not Recommended, comparing pure text baselines against models that fuse review text with numerical playtime features.
 
-2. Dataset: 
-FashionMNIST (60,000 grayscale images of 10 clothing categories). It is lightweight enough for rapid experimentation while closely mimicking the retail classification problem.
+3. Dataset
+- Source: Open Steam User Reviews Dataset (sampled subset of ~50,000 English reviews for fast, reproducible CPU experimentation).
+- Target Label: Binary recommendation (`Recommended` = 1, `Not Recommended` = 0).
+- Input Features: Review text (`review_text`) and numerical user context (`author_playtime_at_review`, `votes_up`).
+- Preprocessing: Text lowercasing and noise cleaning, log-scaling of skewed playtime hours, stratified train/validation/test split (70/15/15), and TF-IDF vectorization.
 
-3. Success Metric: 
-Achieve an accuracy of > 85% on the test set while strictly maintaining the deployment hardware constraints.
+4. Methodology & Models
+- Baseline Model: TF-IDF + Logistic Regression on review text only (fast, interpretable, reproducible via YAML config).
+- Comparison Models: Multinomial Naive Bayes (text-only), Logistic Regression with combined TF-IDF + scaled playtime features, and a compact PyTorch MLP classifier fusing text embeddings/TF-IDF with numerical features.
+- Engineering Practices: YAML-driven configuration (`config.yaml`), fixed random seeds, MLflow experiment tracking, and CPU inference latency/size benchmarking.
 
-4. Deployment Constraints: 
-- Latency: <= 50 ms per prediction to ensure the mobile app feels instant to the user.
-- Model Size: <= 5 MB total storage footprint to ensure it easily downloads over cellular data.
+5. Evaluation Metrics
+- Primary Metrics: F1-Score, Precision, Recall, ROC-AUC, and Confusion Matrix.
+- Deployment Metrics: Saved model size (MB) and average single-review CPU inference latency (ms).
 
-5. Planned Optimization: 
-Post-training Quantization (converting weights from 32-bit floats to 8-bit integers). This will drastically shrink the model size to easily fit the 5 MB limit and speed up the CPU inference to meet the 50 ms latency constraint, with minimal penalty to the final accuracy.
+6. Milestones
+- Milestone 1 (Dec 2, 2026): Reproducible data preprocessing pipeline, TF-IDF + Logistic Regression baseline, and saved evaluation metrics (`metrics.json`).
+- Milestone 2: Train and compare Naive Bayes, multimodal Logistic Regression (text + playtime), and compact PyTorch MLP; log runs in MLflow and analyze sarcastic/edge-case errors.
+- Final Deliverable: Accuracy–latency trade-off table, live interactive review predictor demo, and final presentation.
