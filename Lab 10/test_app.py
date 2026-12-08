@@ -91,7 +91,7 @@ def test_regression_accuracy_fixed_1000(tmp_path, monkeypatch):
     test_log = tmp_path / "reg_requests.jsonl"
     monkeypatch.setattr(service_app, "LOG_PATH", str(test_log))
 
-    threshold = 0.9999  # Deliberate CI failure test (impossible 99.99% accuracy)
+    threshold = 0.9183 - 0.02  # 0.8983
     transform = transforms.Compose([transforms.ToTensor()])
     test_ds = datasets.FashionMNIST(root="./data", train=False, download=True, transform=transform)
 
